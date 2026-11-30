@@ -4,46 +4,33 @@ import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 
-const posts = (await getCollection("posts")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-
-const fmt = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const posts = (await getCollection("posts")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
-  title="Writing — Shoyeb Akhtar"
-  description="Notes on building, shipping and maintaining products in production — on phones and on the web."
+  title="Case studies — Shoyeb Akhtar"
+  description="Apps I've built and shipped, explained in plain language: what they do and what went into them."
   path="/writing"
 >
   <Nav />
 
   <main id="main" class="index">
     <div class="container">
-      <p class="label">Writing</p>
-      <h1>Notes from shipping</h1>
+      <p class="label">Case studies</p>
+      <h1>What I built, in plain words</h1>
       <p class="lede">
-        What I have learned building apps from an empty repo, keeping them alive in
-        production, and working on the web side of things.
+        Short reads on apps I&rsquo;ve built and shipped: what they do, the features that went in,
+        and what it took to get them into people&rsquo;s hands.
       </p>
 
       <ul class="posts">
         {
           posts.map((post) => (
             <li>
-              <p class="date">
-                <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
-              </p>
+              <p class="date">{post.data.project}</p>
               <div>
                 <h2><a href={`/writing/${post.id}`}>{post.data.title}</a></h2>
                 <p class="desc">{post.data.description}</p>
-                <ul class="tags">
-                  {post.data.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
               </div>
             </li>
           ))
@@ -85,9 +72,11 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
   }
 
   .date {
-    font-family: var(--font-mono);
     font-size: var(--step--1);
-    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   h2 { font-size: var(--step-2); }
@@ -101,21 +90,5 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
     margin-top: 0.4rem;
     color: var(--muted);
     max-width: 58ch;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.9rem;
-  }
-  .tags li {
-    padding: 0.15rem 0.55rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--sunk);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--muted);
   }
 </style>

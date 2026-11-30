@@ -1,46 +1,35 @@
 ---
-title: "What changes when the app is actually live"
-description: "Since July 2025 I've owned mobile for RangeNow, an EV-charging app on both stores. Most of what the job actually involves didn't exist in my description of it a year ago."
-date: 2026-09-04
-tags: ["React Native", "Expo", "App Store", "Play Store", "Production"]
+project: "RangeNow"
+title: "An EV charging app, from an empty repo to both app stores"
+description: "Find a charger, plan a trip, book and pay. What went into it, in plain words."
+order: 1
 ---
 
-Since July 2025 I've been the mobile engineer on [RangeNow](https://play.google.com/store/apps/details?id=now.range.app), an EV-charging app for India. What it does is simple to describe: find a charger near you, plan a trip around the ones on your route, then book and pay for a session. It's live on the [App Store](https://apps.apple.com/in/app/rangenow-ev-charging/id6759698887) and Google Play.
+[RangeNow](https://play.google.com/store/apps/details?id=now.range.app) helps electric car drivers in India find a charger, plan a trip around the chargers on their route, and then book and pay for a charging session. It's live on the [App Store](https://apps.apple.com/in/app/rangenow-ev-charging/id6759698887) and Google Play, built as one app for both iPhone and Android.
 
-Building it was the part I expected. Owning it afterwards is the part that actually taught me something, and it's why I now describe what I do as *build, ship, and keep alive* rather than just development.
+I worked on it end to end: from the first screen to the store listing, and everything after launch.
 
-## Building was the first half
+## What went into the app
 
-An empty repo, React Native and Expo, iOS and Android from one codebase. Maps and live location, trip planning, booking and payment, authentication, deep links, push notifications. The usual shape of a consumer app, with the usual pressure to get a first version in front of people.
+- **A live map of chargers.** Hundreds of chargers on one map, grouped neatly as you zoom out so the map stays smooth, even on budget Android phones.
+- **Trip planning.** Enter where you're going and the app plans the route with charging stops that fit your car's battery.
+- **Live charger status.** When a charger becomes busy or goes offline, the map updates on its own. No pull-to-refresh.
+- **Booking and payment inside the app.** Pick a charger, pay, and start charging without leaving the app.
+- **Phone number login** with one-time codes, on both platforms.
+- **Push notifications** that open the right screen when tapped, such as a booking or a charging session.
+- **Shareable links.** Send a charger or a whole trip to a friend, and the link opens straight into the app.
+- **Instant updates.** Small fixes reach users in minutes, without waiting for App Store review.
 
-I'll skip the internals — it's someone else's product, and their architecture isn't mine to publish. What I will say is that maps are where React Native stops being comfortable. Live location, hundreds of markers, clustering, and behaviour that diverges between platforms in ways the documentation doesn't warn you about. If you want to find the edges of the framework quickly, put a map at the centre of your app.
+## Getting it into the stores
 
-## Then it went live, and the job changed
+Getting through review is where many launches stall. Signing, test builds for the team, separate test and live versions so nothing half-finished reaches a real driver, and answering store review when it pushes back. I handled all of it, for both stores.
 
-A production app is never finished. That sounds like a platitude until you're the person carrying it.
+## Keeping it healthy after launch
 
-**Releases stop being events and become a process.** Signing and provisioning, TestFlight, App Store Connect, Play Console, staged rollout, and review — which will occasionally reject you for something that has nothing to do with your code. Over-the-air updates change the calculus again: some fixes ship in minutes, and knowing which category a fix falls into is its own skill.
+Launch is the start, not the finish. Every crash and freeze is reported automatically, so problems get fixed before most users notice them. Android phones get extra attention, because that's where most people's phones are slower and older than the ones developers test on.
 
-**Crashes arrive as statistics, not bug reports.** Nobody files a ticket saying "the app died on cold start." You find it because a number moved on a dashboard — and there are four dashboards, because Sentry, Crashlytics, Play Vitals and App Store Connect each see a different slice of the same reality and none of them quite agrees with the others. Reconciling them is genuinely difficult, and I've spent more time on it than I expected to.
+Watching that closely paid off in an unexpected way. I noticed crash reports from iPhones had quietly stopped arriving, while the reporting tool still said everything was fine. I traced it to a bug in Sentry, the crash-reporting tool itself, and reported it. Sentry shipped a fix [six days later](https://github.com/getsentry/sentry-react-native/releases/tag/8.25.0), for everyone who uses it.
 
-The lesson underneath that: **a crash you can't reproduce is a data problem before it's a debugging problem.** Reaching for the debugger first is almost always the slow path.
+## What this means for your app
 
-**Performance means the phones people actually own.** Not the flagship on your desk. A mid-range Android two OS versions behind, on a bad connection, in battery-saver mode. Most of the performance work I've done has been about that device rather than about raw framework speed.
-
-**SDK upgrades are a recurring tax.** Expo and React Native move quickly, and staying current isn't optional — it's what keeps the app buildable and submittable at all. Each upgrade is an exercise in working out which of your dependencies has become the problem.
-
-**Analytics has to be correct before it's useful.** An event that fires twice, or fires on a screen you didn't intend, will quietly mislead everyone who trusts the dashboard. Auditing instrumentation is unglamorous, and it has changed more decisions than most features I've built.
-
-## Which is where the upstream work comes from
-
-Running current versions in production means you find things.
-
-Recently I noticed our iOS error reporting had gone quiet in a way that didn't add up — the SDK was returning HTTP 200 for every envelope while nothing arrived at the other end. It turned out Sentry was silently dropping all logs and spans on React Native 0.86 and above, caused by an unreliable `performance.timeOrigin`. Anyone on that version had error reporting that looked completely healthy and collected nothing.
-
-I filed it with a reproduction. Sentry shipped the fix six days later, in [8.25.0](https://github.com/getsentry/sentry-react-native/releases/tag/8.25.0).
-
-That's the example I'd point to if someone asked what owning a production app actually involves. You don't find that bug by reading a changelog. You find it because you're running the thing, watching it closely, and you notice when something that should be noisy goes quiet.
-
-## The short version
-
-The second release is harder than the first. You have users now, and you can't break them.
+If your app needs maps, payments, live updates or notifications, I've built them before and shipped them to both stores.

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
+import { BOOKING_URL } from "../../site";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -14,12 +15,6 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-
-const fmt = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
 ---
 
 <Base
@@ -27,7 +22,6 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
   description={post.data.description}
   path={`/writing/${post.id}`}
   type="article"
-  published={post.data.date}
 >
   <Nav />
 
@@ -35,14 +29,9 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
     <div class="container">
       <article>
         <header>
-          <p class="date">
-            <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
-          </p>
+          <p class="date">{post.data.project}</p>
           <h1>{post.data.title}</h1>
           <p class="lede">{post.data.description}</p>
-          <ul class="tags">
-            {post.data.tags.map((tag) => <li>{tag}</li>)}
-          </ul>
         </header>
 
         <div class="prose">
@@ -50,7 +39,12 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
         </div>
       </article>
 
-      <p class="back"><a href="/writing">&larr; All writing</a></p>
+      <aside class="cta">
+        <p>Want something like this in your app?</p>
+        <a class="btn" href={BOOKING_URL}>Book a free 15-min call</a>
+      </aside>
+
+      <p class="back"><a href="/writing">&larr; All case studies</a></p>
     </div>
   </main>
 
@@ -68,9 +62,11 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
   }
 
   .date {
-    font-family: var(--font-mono);
     font-size: var(--step--1);
-    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   h1 {
@@ -80,23 +76,21 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
 
   .lede { font-size: var(--step-2); max-width: 42ch; }
 
-  .tags {
+  .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1.4rem;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    max-width: 40rem;
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
   }
-  .tags li {
-    padding: 0.15rem 0.55rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--sunk);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
+  .cta p { font-size: var(--step-1); font-weight: 500; }
 
-  .back { margin-top: 3.5rem; }
+  .back { margin-top: 2.5rem; }
   .back a {
     display: inline-block;
     padding-block: 0.25rem;
