@@ -1,24 +1,22 @@
 # shoyeb.dev
 
-Source for [shoyeb.dev](https://shoyeb.dev), the portfolio of Shoyeb Akhtar, a mobile product engineer working across React Native, Expo, iOS and Android.
+Source for [shoyeb.dev](https://shoyeb.dev), the portfolio of Shoyeb Akhtar, a React Native developer working across Expo, iOS and Android.
 
-The site presents production work, engineering case studies and the services I offer to teams building or maintaining mobile products. It includes live store links for RangeNow, longer write-ups about shipped products, upstream open-source work and a contact form for project enquiries.
+The site is written for founders: what I fix and build, apps I've shipped, plain-language case studies, and one call to action, a 15-minute call booked through Cal.com.
 
 ## What is here
 
-- A focused overview of my mobile product work and technical background
-- Case studies for RangeNow, Kuttl and Smriti
+- Hero, work, services, features, about and contact sections on one page
+- Case studies for RangeNow, Kuttl and Smriti, powered by Astro content collections
 - Public App Store, Google Play and product links
-- Writing powered by Astro content collections
-- A serverless contact form with validation and spam protection
-- Responsive images, light/dark themes, reduced-motion support and SEO metadata
+- A booking link (`src/site.ts`) that every "Book a call" button reads
+- Responsive images, a light-only theme, reduced-motion support and SEO metadata
 
 ## Stack
 
 - [Astro](https://astro.build/) and TypeScript
 - Plain Astro components and CSS, with no client-side framework
-- Cloudflare Pages and Pages Functions
-- Resend for contact-form delivery
+- Cloudflare Pages
 - GitHub Actions for build and deployment
 
 ## Project structure
@@ -28,9 +26,9 @@ public/                  Static images, icons and crawler files
 src/components/          Homepage sections and shared UI
 src/content/posts/       Project case studies
 src/layouts/             Shared document layout and metadata
-src/pages/               Homepage, writing routes and form outcomes
+src/pages/               Homepage and case-study routes
 src/styles/              Design tokens and motion styles
-functions/api/contact.ts Cloudflare Pages contact-form handler
+src/site.ts              Booking link and contact email
 ```
 
 ## Local development
@@ -50,15 +48,6 @@ To create and inspect a production build:
 npm run build
 npm run preview
 ```
-
-## Contact form configuration
-
-The Cloudflare Pages project needs these environment variables:
-
-- `RESEND_API_KEY` — a Resend API key authorized to send from `shoyeb.dev`
-- `CONTACT_TO` — the address that receives portfolio enquiries
-
-The form posts to `/api/contact`, validates the required fields, ignores honeypot submissions and redirects to a success or error page.
 
 ## Deployment
 
