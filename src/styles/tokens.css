@@ -1,29 +1,37 @@
-/* Design tokens. Every token is declared in :root first so the un-stamped
-   (system-preference) state always resolves; dark overrides only redefine. */
+/* Design tokens. Light only: warm paper ground, near-black ink, one teal accent
+   and a mint highlighter. Black pill buttons carry the actions. */
 
 :root {
   color-scheme: light;
 
-  /* surfaces — clean and cool, not warm-dull */
-  --ground: #fbfbfa;
+  /* surfaces — warm paper, white cards */
+  --ground: #f6f4ef;
   --surface: #ffffff;
-  --sunk: #f1f3f2;
-  --rule: #e0e3e2;
+  --sunk: #efece5;
+  --rule: #e4e0d7;
 
   /* text */
-  --ink: #101314;
-  --muted: #5c6461;
+  --ink: #111111;
+  --muted: #55524b;
 
-  /* accent — vivid teal for graphics, a deeper cut for text contrast */
-  --accent: #06806f;
-  --accent-vivid: #00b89e;
-  --accent-hover: #04695b;
-  --accent-wash: #e2f4f0;
+  /* accent — teal for words and links, mint as a highlighter behind words */
+  --accent: #0d7c7a;
+  --accent-hover: #095f5d;
+  --accent-vivid: #22c55e;
+  --accent-wash: #c9f1e9;
   --on-accent: #ffffff;
 
-  --shadow: 0 1px 2px rgba(26, 25, 23, 0.06), 0 8px 24px -12px rgba(26, 25, 23, 0.12);
+  /* the action colour: black pills */
+  --action: #111111;
+  --action-hover: #2b2b2b;
+  --on-action: #ffffff;
+
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 18px 40px -22px rgba(17, 17, 17, 0.22);
+  --shadow-lift: 0 2px 4px rgba(17, 17, 17, 0.05), 0 26px 50px -24px rgba(17, 17, 17, 0.3);
 
   /* type */
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
 
@@ -32,49 +40,15 @@
   --step-1: 1.0625rem;
   --step-2: 1.25rem;
   --step-3: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
-  --step-4: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
-  --step-5: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.2vw, 3.1rem);
+  --step-5: clamp(2.6rem, 1.7rem + 4vw, 4.4rem);
 
   /* rhythm */
   --measure: 68ch;
-  --container: 1240px;
-  --container-wide: 1440px;
+  --container: 1180px;
+  --container-wide: 1240px;
   --gap: 1rem;
-  --section-gap: clamp(4rem, 9vw, 7rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --ground: #08090a;
-    --surface: #131516;
-    --sunk: #1b1e1f;
-    --rule: #2a2e2f;
-    --ink: #f2f4f3;
-    --muted: #99a3a0;
-    --accent: #05d6be;
-    --accent-vivid: #05d6be;
-    --accent-hover: #4ee3d1;
-    --accent-wash: #102b28;
-    --on-accent: #04211d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  }
-}
-
-/* explicit choice wins in both directions, for a future toggle */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ground: #131311;
-  --surface: #1c1b18;
-  --sunk: #232220;
-  --rule: #2e2c27;
-  --ink: #eceae4;
-  --muted: #9a968d;
-  --accent: #4fbfae;
-  --accent-hover: #6fd0c1;
-  --accent-wash: #1b2b28;
-  --on-accent: #10201d;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --section-gap: clamp(4.5rem, 10vw, 8rem);
 }
 
 *,
@@ -112,19 +86,27 @@ body {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin: 0;
+}
+
 h3,
 h4 {
-  font-weight: 600;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.02em;
-  text-wrap: balance;
   margin: 0;
 }
 
 h1 { font-size: var(--step-5); }
 h2 { font-size: var(--step-4); }
-h3 { font-size: var(--step-2); letter-spacing: -0.01em; }
+h3 { font-size: var(--step-2); }
 
 p { margin: 0; max-width: var(--measure); }
 
@@ -156,30 +138,92 @@ ul { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+  padding-inline: clamp(1rem, 5vw, 2.5rem);
 }
 
-/* header and footer run wider than the reading column */
+/* header and footer run a touch wider than the reading column */
 .container-wide {
   width: 100%;
   max-width: var(--container-wide);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
+/* small teal kicker above a section title */
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .lede {
-  font-size: var(--step-3);
-  line-height: 1.45;
+  font-size: var(--step-2);
+  line-height: 1.6;
   color: var(--muted);
+}
+
+/* the teal word in a headline */
+.accent-word { color: var(--accent); }
+
+/* a highlighter stroke behind a word or two */
+.mark {
+  padding: 0.05em 0.3em;
+  border-radius: 6px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* buttons: black pill for the action, outlined pill for the alternative */
+.btn,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.btn {
+  background: var(--action);
+  border: 1px solid var(--action);
+  color: var(--on-action);
+}
+.btn:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  color: var(--on-action);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* the "open to projects" dot */
+.live-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-vivid);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-vivid) 22%, transparent);
 }
 
 .sr-only {
@@ -192,16 +236,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* Click-to-copy: the cursor says it is not an ordinary link, and the
-   confirmation is appended so inline addresses keep reading as a sentence. */
-[data-copy] {
-  cursor: copy;
-}
-
-/* Confirmation is a pill rather than a floating badge: anything absolutely
-   positioned covers the line above or beside it somewhere on the page. This
-   takes up its own space, so it can never obscure copy, and reads as a badge
-   rather than as part of the sentence. The live region carries the same
-   wording for screen readers. */
+   confirmation is appended as a pill so it takes up its own space and never
+   covers nearby copy. The live region carries the same wording for screen
+   readers. */
 [data-copy] {
   cursor: copy;
 }
@@ -248,8 +285,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   top: 0;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
 }
 .skip-link:focus {
   left: 0;

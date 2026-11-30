@@ -1,0 +1,99 @@
+---
+/* Capabilities a founder asks for by name, written as the outcome they get rather
+   than the library that delivers it. This is what I can build, not a list of past
+   work: the case studies carry the proof. One line each, so the grid scans fast. */
+const features = [
+  { title: "Push notifications", body: "Bring users back, and open the right screen when tapped." },
+  { title: "Live updates", body: "Chat, order tracking and status that change instantly." },
+  { title: "Payments & subscriptions", body: "Stripe, Razorpay, RevenueCat and in-app purchases." },
+  { title: "Sign-in", body: "Phone OTP, Google, Apple and email login." },
+  { title: "Maps & location", body: "Nearby search, routes, live tracking and geofences." },
+  { title: "Smooth animations", body: "Gestures and transitions that feel native, even on budget phones." },
+  { title: "Offline & local database", body: "Works without signal and syncs when it's back." },
+  { title: "Files & media", body: "Camera, photos, video, PDFs, uploads and downloads." },
+  { title: "Phone hardware", body: "Bluetooth, health data, sensors and background tasks." },
+  { title: "Home-screen widgets", body: "Glanceable info without opening the app." },
+  { title: "Custom native modules", body: "No library for it? I write one with Expo Modules." },
+  { title: "AI features", body: "Chat, smart search and summaries built into your app." },
+  { title: "Third-party integrations", body: "Your backend, CRM, analytics or any API." },
+  { title: "Instant updates", body: "Ship fixes in minutes, without waiting for store review." },
+  { title: "Deep links & sharing", body: "Links from ads or messages open the exact screen." },
+  { title: "Security", body: "Face ID or fingerprint unlock, and encrypted storage." },
+];
+---
+
+<section id="features" class="features">
+  <div class="container">
+    <p class="label">Features</p>
+    <h2>What I can build <span class="accent-word">into your app.</span></h2>
+    <p class="lede">For iPhone and Android, from one codebase. Not sure your idea is possible? <span class="mark">Ask me on the call.</span></p>
+
+    <ul data-reveal-stagger>
+      {features.map((f) => (
+        <li>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .features {
+    padding-block: var(--section-gap);
+    background: var(--sunk);
+  }
+
+  h2 { margin-block: 0.75rem 1rem; }
+  .lede { max-width: 54ch; }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  li {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    transition:
+      transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  li:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: var(--shadow);
+  }
+  li:hover h3 { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    li, li:hover { transform: none; transition: border-color 180ms ease; }
+  }
+
+  h3 {
+    font-size: var(--step-0);
+    transition: color 180ms ease;
+  }
+  li p {
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+</style>

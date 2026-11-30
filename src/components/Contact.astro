@@ -1,148 +1,89 @@
 ---
-/* Field order is deliberate: the qualifying questions come first so a serious
-   enquiry commits real information before it is asked for a name, and a
-   tyre-kicker drops out early. Name and email come last. */
-const needs = [
-  "Get a release-readiness audit",
-  "Build a new app from scratch",
-  "Take over an existing app",
-  "Fix crashes or performance",
-  "Get it into the stores",
-  "Build features",
-  "Build a website",
-  "Ongoing maintenance",
-  "Something else",
-];
-
+import { BOOKING_URL, EMAIL } from "../site";
 ---
 
+{/* One action, not a form: the booking page asks for the app link and what is
+    wrong, which is all the qualifying the old form did. The panel is the dark
+    one on the page so the last thing a visitor sees is the call to action. */}
 <section id="contact" class="contact">
   <div class="container">
-    <p class="label">Get in touch</p>
-    <h2>Tell me what&rsquo;s broken, or what you need built</h2>
-    <p class="lede">
-      The more you can tell me up front, the more useful my first reply will be. Or just
-      email <a href="mailto:hello@shoyeb.dev" data-copy="hello@shoyeb.dev">hello@shoyeb.dev</a>.
-    </p>
+    <div class="panel">
+      <p class="label">Get in touch</p>
+      <h2>Let&rsquo;s <span class="stroke">talk.</span></h2>
+      <p class="lede">
+        Book a free 15-minute call. Bring a link to your app and one line on what&rsquo;s broken.
+        You&rsquo;ll get a straight answer on whether I can help.
+      </p>
 
-    <form method="post" action="/api/contact">
-      <div class="field">
-        <label for="need">What do you need?</label>
-        <select id="need" name="need" required>
-          <option value="">Choose one&hellip;</option>
-          {needs.map((n) => <option value={n}>{n}</option>)}
-        </select>
-      </div>
+      <a class="cta" href={BOOKING_URL}>Book a free 15-min call</a>
 
-      <div class="field">
-        <label for="project">Tell me about the project</label>
-        <textarea
-          id="project"
-          name="project"
-          rows="5"
-          required
-          placeholder="What the app does, what platform it's on, and what's going wrong."
-        ></textarea>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required />
-        </div>
-
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-      </div>
-
-      <!-- honeypot: hidden from people, filled by bots -->
-      <div class="hp" aria-hidden="true">
-        <label for="company">Company</label>
-        <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <button type="submit">Send enquiry</button>
-    </form>
+      <p class="alt">
+        <span>Or email <a href={`mailto:${EMAIL}`} data-copy={EMAIL}>{EMAIL}</a></span>
+        <span>I reply within 24 hours.</span>
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
-  .contact { padding-block: var(--section-gap); }
+  .contact { padding-block: 0 var(--section-gap); }
 
-  h2 { margin-block: 0.75rem 1rem; max-width: 26ch; }
-  .lede { max-width: 52ch; font-size: var(--step-2); }
-
-  form {
+  .panel {
     display: grid;
-    gap: 1.25rem;
-    max-width: 40rem;
-    margin-top: 2.5rem;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    text-align: center;
+    background: var(--action);
+    border-radius: 28px;
+    box-shadow: var(--shadow-lift);
   }
 
-  .row {
-    display: grid;
-    gap: 1.25rem;
-  }
-  @media (min-width: 34rem) {
-    .row { grid-template-columns: 1fr 1fr; }
-  }
+  .label { color: var(--accent-wash); }
 
-  .field { display: grid; gap: 0.4rem; }
-
-  label {
-    font-size: var(--step-0);
-    font-weight: 500;
+  h2 {
+    font-size: var(--step-5);
+    color: var(--on-action);
   }
 
-  input,
-  select,
-  textarea {
-    width: 100%;
-    padding: 0.65rem 0.8rem;
-    font-family: inherit;
-    font-size: var(--step-0);
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    transition: border-color 160ms ease;
+  /* a highlighter stroke under the lower half of the word, not a box around it */
+  .stroke {
+    color: var(--on-action);
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 85%, transparent) 62% 90%, transparent 90%);
+    padding-inline: 0.04em;
   }
-  input:hover,
-  select:hover,
-  textarea:hover { border-color: var(--muted); }
-  input:focus,
-  select:focus,
-  textarea:focus { border-color: var(--accent); }
 
-  textarea { resize: vertical; }
+  .lede {
+    max-width: 44ch;
+    text-wrap: balance;
+    color: color-mix(in srgb, var(--on-action) 72%, transparent);
+  }
 
-  button {
-    justify-self: start;
-    margin-top: 0.5rem;
-    padding: 0.75rem 1.6rem;
-    font-family: inherit;
-    font-size: var(--step-1);
-    font-weight: 500;
-    color: var(--on-accent);
-    background: var(--accent);
-    border: 1px solid var(--accent);
+  .cta {
+    margin-top: 0.75rem;
+    padding: 1rem 2rem;
     border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--step-1);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 160ms ease, background-color 160ms ease;
   }
-  button:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+  .cta:hover {
+    background: var(--accent-wash);
+    color: var(--ink);
+    transform: translateY(-1px);
   }
 
-  .hp {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .alt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    font-size: var(--step-0);
+    color: color-mix(in srgb, var(--on-action) 60%, transparent);
   }
+  .alt a { color: var(--on-action); }
+  .alt a:hover { color: var(--accent-wash); }
 </style>

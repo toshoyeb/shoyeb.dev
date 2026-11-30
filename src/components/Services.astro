@@ -1,64 +1,37 @@
 ---
-/* Deliberately written as problems the buyer recognises, not as framework names.
-   The stack lives further down the page. */
+/* Written as problems the buyer recognises, not as framework names. Three, not
+   six: each maps to a complaint that keeps showing up in struggling apps' reviews,
+   and the monthly plan is an offer of its own rather than a line in a list. */
 const services = [
   {
-    title: "Take over an existing app",
+    title: "Fix crashes and slow screens",
     body:
-      "The app exists, but whoever built it has moved on, or it has stalled. I learn the codebase, tell you honestly what state it is in, and take over shipping it.",
+      "Crashes you can't reproduce, or an app that's fine on iPhone and crawls on Android. I work from real crash reports and test on the mid-range phones your users actually own.",
   },
   {
-    title: "Fix crashes and performance",
+    title: "Get it through the stores",
     body:
-      "Users are hitting crashes you cannot reproduce, or the app is slow on the phones people actually own. I work from real crash and trace data rather than guesses.",
+      "Signing, builds, TestFlight, Play Console, review rejections, and separate test and live builds so nothing untested reaches a real user.",
   },
   {
-    title: "Get it into the stores",
+    title: "Keep it running, monthly",
     body:
-      "Signing, provisioning, TestFlight, App Store Connect, Play Console, review, and separate dev, staging and production builds so nothing untested reaches a real user. The part that stalls launches and has nothing to do with your product.",
-  },
-  {
-    title: "Build features",
-    body:
-      "New screens and flows inside an app that already has users, wired to your backend, without leaving a mess for whoever comes next.",
-  },
-  {
-    title: "Keep it running",
-    body:
-      "Ongoing engineering ownership: releases, SDK upgrades, store policy changes, and the crashes that show up when the OS updates. Monthly, not per-ticket.",
-  },
-  {
-    title: "Build the website too",
-    body:
-      "Marketing sites, landing pages, internal tools and whole products in React and Next.js, built to load fast rather than to win awards. Useful when the app and the site need to say the same thing.",
-    refs: [{ label: "smritipyq.in", href: "https://smritipyq.in/uppsc" }],
+      "One monthly fee: releases, React Native and OS upgrades, store policy changes, new crashes caught before users notice, and small features along the way.",
   },
 ];
 ---
 
 <section id="services" class="services">
   <div class="container">
-    <p class="label">What I do</p>
-    <h2>Six things people hire me for</h2>
+    <p class="label">How I can help</p>
+    <h2>Three ways I can <span class="accent-word">help.</span></h2>
 
     <ul data-reveal-stagger>
-      {services.map((s) => (
-        <li>
+      {services.map((s, i) => (
+        <li class:list={{ plan: i === services.length - 1 }}>
+          <span class="num">{String(i + 1).padStart(2, "0")}</span>
           <h3>{s.title}</h3>
-          <div>
-            <p>{s.body}</p>
-            {s.refs && (
-              <p class="refs">
-                Live:{" "}
-                {s.refs.map((r, i) => (
-                  <>
-                    {i > 0 && <span aria-hidden="true"> &middot; </span>}
-                    <a href={r.href} rel="noopener">{r.label}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </div>
+          <p>{s.body}</p>
         </li>
       ))}
     </ul>
@@ -66,40 +39,44 @@ const services = [
 </section>
 
 <style>
-  .services {
-    padding-block: var(--section-gap);
-    border-bottom: 1px solid var(--rule);
-  }
+  .services { padding-block: var(--section-gap); }
 
   h2 { margin-block: 0.75rem 3rem; }
 
   ul {
     display: grid;
-    gap: 0;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   li {
     display: grid;
-    gap: 0.5rem 3rem;
-    padding-block: 1.6rem;
-    border-top: 1px solid var(--rule);
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.75rem;
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 200ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 200ms ease;
   }
-  li:last-child { border-bottom: 1px solid var(--rule); }
+  li:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
 
-  /* title in a fixed left column, prose in a readable measure beside it */
-  @media (min-width: 48rem) {
-    li {
-      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-      align-items: baseline;
-    }
+  .num {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    color: var(--accent);
   }
 
-  h3 { color: var(--ink); }
-  p { color: var(--muted); max-width: 58ch; }
+  h3 { font-size: var(--step-3); }
+  p { color: var(--muted); font-size: var(--step-0); }
 
-  .refs {
-    margin-top: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-  }
+  /* the monthly plan is the offer to land on, so it reads as the dark card */
+  .plan { background: var(--action); }
+  .plan h3 { color: var(--on-action); }
+  .plan p { color: color-mix(in srgb, var(--on-action) 72%, transparent); }
+  .plan .num { color: var(--accent-wash); }
 </style>

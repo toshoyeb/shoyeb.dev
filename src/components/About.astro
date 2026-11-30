@@ -1,125 +1,125 @@
+---
+/* The photo lives in the hero's profile card, so this section is words only:
+   who I am, then how working with me goes. Icons are inline paths so nothing
+   extra loads. */
+const principles = [
+  {
+    title: "Fast",
+    body: "A working build early, then steady releases. No months of silence.",
+    icon: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
+  },
+  {
+    title: "Tested on both platforms",
+    body: "Every release checked on iPhone and Android, on the phones your users own.",
+    icon: "M7 2h7a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3.5 17h0M19 7v10",
+  },
+  {
+    title: "Clear updates",
+    body: "Plain-language progress you can follow, and clean code the next developer can pick up.",
+    icon: "M4 5h16v11H8l-4 4V5Zm4 4h8m-8 3h5",
+  },
+];
+---
+
 <section id="about" class="about">
   <div class="container inner">
-    <div class="portrait" data-reveal>
-      <picture>
-        <source srcset="/img/shoyeb.webp" type="image/webp" />
-        <img
-          src="/img/shoyeb.jpg"
-          width="1000"
-          height="1250"
-          alt="Shoyeb Akhtar"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </div>
-
     <div class="text">
       <p class="label">About</p>
-      <h2>Hi, I&rsquo;m Shoyeb.</h2>
+      <h2>Hi, I&rsquo;m <span class="accent-word">Shoyeb.</span></h2>
 
       <p>
-        I build apps for phones &mdash; the kind that earn a place on someone&rsquo;s home
-        screen and get opened without thinking.
+        I&rsquo;m a React Native developer. I&rsquo;ve built multiple apps from an empty repo and
+        taken them all the way to the App Store and Google Play.
       </p>
 
       <p>
-        What pulled me into mobile is how real it is. You write something one week, and the
-        next it is running in a stranger&rsquo;s hand, on a patchy connection, on a device
-        three years older than the one you tested on. There is no staging environment to
-        hide behind, and I love that. It keeps the work honest.
-      </p>
-
-      <p>
-        I’ve built two apps from an empty repo. The first was at a startup where I was
-        part of the founding team; the second is live on the App Store and Google Play. In
-        both cases, I owned the app from the first commit through the first release and
-        everything that followed.
-      </p>
-
-      <p>
-        Not all of my work is mobile. I also contribute to Smriti, a web study app for
-        civil-services aspirants in India &mdash; a different runtime, the same discipline, and
-        a useful reminder that the hard parts of a product are rarely in the framework.
-      </p>
-
-      <p>
-        The part I enjoy most is the craft. Making a list scroll smoothly on cheap hardware.
-        Cutting a load time from three seconds to one. Staying with a crash until it finally
-        admits what it is. These problems have real answers, and when you get one right you
-        can feel the difference in your hand.
-      </p>
-
-      <p class="personal">
-        Outside of work, I travel whenever I get the chance. I’d rather see a place with
-        my own eyes than read about it.
+        I like building things that make a real difference to the people using them, and getting
+        them into their hands quickly. Moving fast doesn&rsquo;t mean cutting corners.
       </p>
 
       <p class="where">
-        Based in Bengaluru. Worked with teams across the globe.
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        Bengaluru, India &middot; working remotely worldwide
       </p>
     </div>
+
+    <ul class="principles" data-reveal-stagger>
+      {principles.map((p) => (
+        <li>
+          <div class="head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={p.icon} /></svg>
+            </span>
+            <h3>{p.title}</h3>
+          </div>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .about {
-    padding-block: var(--section-gap);
-    border-bottom: 1px solid var(--rule);
-  }
+  .about { padding-block: var(--section-gap); }
 
   .inner {
     display: grid;
     gap: 2.5rem;
-    align-items: start;
+    align-items: center;
   }
 
-  @media (min-width: 52rem) {
+  @media (min-width: 56rem) {
     .inner {
-      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 4rem;
     }
   }
 
-  .portrait {
-    max-width: 20rem;
-    position: relative;
-  }
-
-  .portrait img {
-    width: 100%;
-    border-radius: 6px;
-    /* a soft accent edge rather than a drop shadow — reads intentional, not stock */
-    outline: 1px solid var(--rule);
-    outline-offset: -1px;
-  }
-
-  .portrait::after {
-    content: "";
-    position: absolute;
-    inset: auto -0.75rem -0.75rem auto;
-    width: 60%;
-    height: 60%;
-    border-right: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
-    border-radius: 0 0 6px 0;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  .text { display: grid; gap: 1.15rem; }
-
-  h2 { margin-bottom: 0.35rem; }
-
+  .text { display: grid; gap: 1.1rem; }
+  h2 { margin-block: 0.25rem 0.5rem; }
   .text > p:not(.label) { color: var(--muted); }
 
-  .personal {
-    padding-left: 1rem;
-    border-left: 2px solid var(--accent-wash);
-  }
-
   .where {
-    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    margin-top: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
     font-size: var(--step--1);
   }
+  .where svg { color: var(--accent); flex: none; }
+
+  .principles { display: grid; gap: 0.9rem; }
+
+  .principles li {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background: var(--accent-wash);
+    color: var(--accent-hover);
+  }
+
+  .principles h3 { font-size: var(--step-2); }
+  .principles p { color: var(--muted); font-size: var(--step-0); }
 </style>

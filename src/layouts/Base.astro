@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/tokens.css";
@@ -11,12 +12,9 @@ interface Props {
   path?: string;
   /** "article" for posts, so shares render as writing rather than a home page. */
   type?: "website" | "article";
-  published?: Date;
-  /** Form outcome pages: reachable, but not search results. */
-  noindex?: boolean;
 }
 
-const { title, description, path = "/", type = "website", published, noindex = false } = Astro.props;
+const { title, description, path = "/", type = "website" } = Astro.props;
 const origin = Astro.site ?? new URL("https://shoyeb.dev");
 const canonical = new URL(path, origin).href;
 const ogImage = new URL("/og.png", origin).href;
@@ -62,11 +60,11 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0f6e63" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f6f4ef" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
@@ -77,23 +75,11 @@ const person = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="shoyeb.dev — I build mobile apps, ship them, and keep them alive." />
     <meta property="og:site_name" content="shoyeb.dev" />
-    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     {path === "/" && (
       <script type="application/ld+json" set:html={JSON.stringify(person)} is:inline />
     )}
-    <script is:inline>
-      // Runs before paint: no flash of the wrong theme on load.
-      try {
-        const saved = localStorage.getItem("theme");
-        if (saved === "dark" || saved === "light") {
-          document.documentElement.dataset.theme = saved;
-        }
-      } catch (e) {
-        /* private mode or storage blocked — fall back to the OS preference */
-      }
-    </script>
   </head>
 
   <body>

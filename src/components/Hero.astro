@@ -1,144 +1,174 @@
 ---
-const live = [
-  { label: "App Store", href: "https://apps.apple.com/in/app/rangenow-ev-charging/id6759698887" },
-  { label: "Google Play", href: "https://play.google.com/store/apps/details?id=now.range.app" },
-  { label: "smritipyq.in", href: "https://smritipyq.in/uppsc" },
-];
+import { BOOKING_URL, EMAIL } from "../site";
 ---
 
+{/* DRAFT COPY: the h1 and lede are placeholders for Shoyeb to rewrite in his own words.
+    Keep the shape: who it is for and their problem first, then what I do about it. */}
 <section class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="container">
-    <p class="label">Mobile Product Engineer &middot; Bengaluru, UTC +5:30</p>
+  <div class="container inner">
+    <div class="copy">
+      <a class="kicker" href="#shipped">See my work below &rarr;</a>
 
-    <h1>I build mobile apps, ship them to the stores, and <em>keep them alive</em>.</h1>
+      <h1>App crashing, slow, or stuck in review? <span class="accent-word">I fix that.</span></h1>
 
-    <p class="lede">
-      React Native and Expo, across iOS and Android. I take over stalled apps, fix production
-      problems, and own the release path from EAS builds through App Store and Play review.
-      Two apps built from an empty repo &mdash; both shipped, and one live in production today. Alongside them,
-      I can do web work as well.
-    </p>
+      <p class="lede">
+        I&rsquo;m Shoyeb, a <span class="mark">React Native developer</span>. I find what&rsquo;s
+        breaking on your users&rsquo; phones, fix it, and get your release through App Store and
+        Play review.
+      </p>
 
-    <div class="actions">
-      <a class="primary" href="#contact">Discuss your app</a>
-      <a class="secondary" href="#shipped">See what I&rsquo;ve shipped</a>
+      <div class="actions">
+        <a class="btn" href={BOOKING_URL}>Book a free 15-min call</a>
+        <a class="btn-ghost" href="#shipped">See my work</a>
+      </div>
+
+      <p class="reply">I reply within 24 hours.</p>
     </div>
 
-    <p class="offer">
-      Need a smaller first step? Start with a fixed-scope release-readiness audit.
-    </p>
+    <aside class="card" aria-label="Profile">
+      <div class="card-top">
+        <span class="card-name">Shoyeb Akhtar</span>
+        <span class="status"><span class="live-dot" aria-hidden="true"></span> Open to projects</span>
+      </div>
 
-    <p class="live">
-      {/* explicit space: Astro trims the whitespace between text and an expression */}
-      Live today:{" "}
-      {live.map((s, i) => (
-        <>
-          {i > 0 && <span aria-hidden="true"> &middot; </span>}
-          <a href={s.href} rel="noopener">{s.label}</a>
-        </>
-      ))}
-    </p>
+      <picture>
+        <source srcset="/img/shoyeb.webp" type="image/webp" />
+        <img src="/img/shoyeb.jpg" width="1000" height="1083" alt="Illustrated portrait of Shoyeb Akhtar" decoding="async" />
+      </picture>
+
+      <p class="role">React Native &middot; iOS &amp; Android</p>
+
+      <ul class="socials">
+        <li>
+          <a href="https://github.com/toshoyeb" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/shoyeb-akhtar/" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM5 13.2H2.8V6.1H5v7.1ZM3.9 5.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm9.3 8.1h-2.2V9.5c0-.9-.02-2-1.24-2-1.25 0-1.44.96-1.44 1.95v3.75H6.1V6.1h2.12v.97h.03c.3-.56 1.02-1.15 2.1-1.15 2.25 0 2.85 1.48 2.85 3.4v3.88Z" /></svg>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${EMAIL}`} aria-label="Email">
+            <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><rect x="0.9" y="2.6" width="14.2" height="10.8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M1.6 4 8 8.7 14.4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn card-cta" href={BOOKING_URL}>Get in touch</a>
+    </aside>
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--section-gap);
-    border-bottom: 1px solid var(--rule);
-    overflow: hidden;
+    padding-block: clamp(3rem, 8vw, 6rem);
   }
 
-  /* A single soft field of accent behind the opening. One flourish, not five. */
-  .glow {
-    position: absolute;
-    inset: -30% 0 auto -10%;
-    height: 130%;
-    background:
-      radial-gradient(
-        42rem 26rem at 18% 22%,
-        color-mix(in srgb, var(--accent) 14%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        30rem 20rem at 78% 8%,
-        color-mix(in srgb, var(--accent) 8%, transparent),
-        transparent 72%
-      );
-    pointer-events: none;
+  .inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
   }
 
-  .container { position: relative; }
+  @media (min-width: 60rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: 5rem;
+    }
+  }
 
-  h1 em {
-    font-style: normal;
-    color: var(--accent);
-    /* underline sits below the descenders rather than through them */
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  .kicker {
+    display: inline-block;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid var(--accent);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
   }
 
   h1 {
     margin-block: 1.25rem 1.5rem;
-    max-width: 22ch;
+    max-width: 15ch;
   }
 
-  .lede { max-width: 54ch; }
+  .lede { max-width: 52ch; }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 2.25rem;
+    margin-top: 2rem;
   }
 
-  .actions a {
-    padding: 0.7rem 1.35rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: var(--step-1);
-    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-  }
-
-  .primary {
-    background: var(--accent);
-    color: var(--on-accent);
-    border: 1px solid var(--accent);
-  }
-  .primary:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: var(--on-accent);
-  }
-
-  .secondary {
-    border: 1px solid var(--rule);
-    color: var(--ink);
-  }
-  .secondary:hover { border-color: var(--ink); color: var(--ink); }
-
-  .live {
-    margin-top: 1.75rem;
-    font-family: var(--font-mono);
+  .reply {
+    margin-top: 1rem;
     font-size: var(--step--1);
     color: var(--muted);
   }
 
-  .offer {
-    margin-top: 1rem;
-    max-width: 54ch;
-    font-size: var(--step-0);
-    color: var(--muted);
+  /* profile card */
+  .card {
+    display: grid;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 21rem;
+    justify-self: center;
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lift);
   }
 
-  /* the two store links are the proof in this section — give them a real
-     hit area rather than the 17px the mono type alone produced */
-  .live a {
-    display: inline-block;
-    padding-block: 0.35rem;
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
   }
+  .card-name { font-weight: 700; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 16px;
+  }
+
+  .role {
+    text-align: center;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--accent);
+    max-width: none;
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .socials a:hover { border-color: var(--ink); background: var(--ground); }
+
+  .card-cta { width: 100%; }
 </style>

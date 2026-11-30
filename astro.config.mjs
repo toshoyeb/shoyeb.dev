@@ -11,10 +11,5 @@ export default defineConfig({
     inlineStylesheets: "auto",
   },
 
-  integrations: [
-    sitemap({
-      // form outcomes, not pages anyone should land on from a search result
-      filter: (page) => !/\/(thanks|contact-error)\/$/.test(page),
-    }),
-  ],
+  integrations: [sitemap()],
 });
