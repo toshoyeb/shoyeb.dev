@@ -1,6 +1,10 @@
 /* The website styles on /websites and the homepage teaser. Each is an archetype,
    not a copy of anyone's site: the preview art in WebsitePreview.astro is drawn
-   from scratch, keyed on `id`. Add a style here and give it a preview there. */
+   from scratch, keyed on `id`. Add a style here and give it a preview there.
+
+   `example` is a live site by someone else that shows the style working, so a
+   client can try the real thing. Cards credit it by name and open it in a new
+   tab; never present one as Shoyeb's own work. */
 
 export type Effort = "Standard" | "Bold";
 
@@ -11,6 +15,7 @@ export interface WebsiteStyle {
   goodFor: string;
   effort: Effort;
   timeline: string;
+  example: { url: string; by: string };
 }
 
 export const websiteStyles: WebsiteStyle[] = [
@@ -22,6 +27,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Illustrators, cafés, creators",
     effort: "Bold",
     timeline: "3–5 weeks",
+    example: { url: "https://lanternwick.framer.website/", by: "Noor Ashby" },
   },
   {
     id: "toy",
@@ -31,6 +37,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Personal brands, design engineers",
     effort: "Bold",
     timeline: "2–4 weeks",
+    example: { url: "https://www.baothiento.com/", by: "Bao To" },
   },
   {
     id: "retro",
@@ -40,6 +47,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Developers, game-adjacent brands",
     effort: "Bold",
     timeline: "3–5 weeks",
+    example: { url: "https://arthurchen.net/", by: "Arthur Chen" },
   },
   {
     id: "stage",
@@ -49,6 +57,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Product launches, galleries",
     effort: "Bold",
     timeline: "4–6 weeks",
+    example: { url: "https://www.janustiu.com/", by: "Janus Tiu" },
   },
   {
     id: "cv",
@@ -58,6 +67,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Job seekers, consultants",
     effort: "Standard",
     timeline: "1–2 weeks",
+    example: { url: "https://about.senbuzy.com/", by: "Sen Zheng" },
   },
   {
     id: "explorer",
@@ -67,6 +77,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Real estate, hardware, configurators",
     effort: "Bold",
     timeline: "3–5 weeks",
+    example: { url: "https://solenne-tower-demo.vercel.app/", by: "Lynam Up Media" },
   },
   {
     id: "editorial",
@@ -76,6 +87,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Agencies, creative directors",
     effort: "Standard",
     timeline: "2–3 weeks",
+    example: { url: "https://www.danilodemarco.com/", by: "Danilo De Marco" },
   },
   {
     id: "personality",
@@ -85,6 +97,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Freelancers, solo founders",
     effort: "Standard",
     timeline: "1–2 weeks",
+    example: { url: "https://www.quangdinh.im/", by: "Quang Dinh" },
   },
   {
     id: "explainer",
@@ -94,6 +107,7 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "SaaS, docs, thought leadership",
     effort: "Standard",
     timeline: "2–4 weeks",
+    example: { url: "https://www.makingsoftware.com/", by: "Making Software" },
   },
   {
     id: "shop",
@@ -103,5 +117,6 @@ export const websiteStyles: WebsiteStyle[] = [
     goodFor: "Artists, small D2C brands",
     effort: "Standard",
     timeline: "2–3 weeks",
+    example: { url: "https://shutabug.com/", by: "Shutabug" },
   },
 ];

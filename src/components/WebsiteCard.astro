@@ -8,9 +8,12 @@ interface Props {
 }
 const { style } = Astro.props;
 
-/* Cal.com prefills the booking's notes field from ?notes=, so the call starts
-   with the style the visitor picked. */
-const bookHref = `${BOOKING_URL}?notes=${encodeURIComponent(`Website style: ${style.title}`)}`;
+/* The whole card is the call to action: it opens the booking form with the
+   chosen style and its live example already in the notes (Cal.com prefills the
+   notes field from ?notes=), so there is no separate button on every card. */
+const notes = `Website style: ${style.title}
+Like this example: ${style.example.url}`;
+const bookHref = `${BOOKING_URL}?notes=${encodeURIComponent(notes)}`;
 ---
 
 <article class="card">
@@ -19,16 +22,22 @@ const bookHref = `${BOOKING_URL}?notes=${encodeURIComponent(`Website style: ${st
     <p class="meta">
       <span class:list={["chip", { bold: style.effort === "Bold" }]}>{style.effort}</span>
       <span>{style.timeline}</span>
+      <span class="go" aria-hidden="true">&rarr;</span>
     </p>
-    <h3>{style.title}</h3>
+    <h3><a class="pick" href={bookHref} aria-label={`${style.title}: book a call about this style`}>{style.title}</a></h3>
     <p class="pitch">{style.pitch}</p>
     <p class="for"><span>Good for</span> {style.goodFor}</p>
-    <a class="book" href={bookHref}>Book a call about this <span aria-hidden="true">&rarr;</span></a>
+    <a class="example" href={style.example.url} target="_blank" rel="noopener noreferrer">
+      <span>See a live example <span aria-hidden="true">&nearr;</span></span>
+      <small>{style.example.by}&rsquo;s site, not mine. Opens in a new tab.</small>
+    </a>
   </div>
 </article>
 
 <style>
   .card {
+    position: relative;
+    cursor: pointer;
     display: grid;
     grid-template-rows: auto 1fr;
     gap: 1rem;
@@ -74,13 +83,39 @@ const bookHref = `${BOOKING_URL}?notes=${encodeURIComponent(`Website style: ${st
     margin-right: 0.35rem;
   }
 
-  .book {
+  .example {
+    display: grid;
+    gap: 0.1rem;
     margin-top: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--accent);
     text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
   }
-  .book:hover { color: var(--accent); }
-  .book span { display: inline-block; transition: transform 160ms ease; }
-  .book:hover span { transform: translateX(3px); }
+  .example:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent-wash) 40%, transparent); }
+  .example small { font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+
+  /* the title link stretches over the whole card; the example link sits above it */
+  .pick { color: inherit; text-decoration: none; }
+  .pick::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+  .pick:focus-visible { outline: none; }
+  .card:has(.pick:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .example { position: relative; z-index: 1; }
+
+  .go {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--sunk);
+    color: var(--ink);
+    font-size: var(--step-0);
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .card:hover .go { background: var(--action); color: var(--on-action); transform: translateX(2px); }
 </style>
