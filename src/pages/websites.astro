@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import WebsiteCard from "../components/WebsiteCard.astro";
+import { websiteStyles } from "../data/websites";
+import { BOOKING_URL } from "../site";
+---
+
+<Base
+  title="Websites I build — Shoyeb Akhtar"
+  description="Ten website styles I can build for you, from playful interactive worlds to clean editorial sites. Pick one and book a call."
+  path="/websites"
+>
+  <Nav />
+
+  <main id="main" class="page">
+    <div class="container">
+      <p class="label">Websites</p>
+      <h1>Pick a style. <span class="accent-word">I&rsquo;ll build it.</span></h1>
+      <p class="lede">
+        Ten kinds of website I build, from quiet and editorial to something people stop and play with.
+        Pick the one that feels like you and we&rsquo;ll shape it around your work in a 15-minute call.
+      </p>
+
+      <ul class="grid" data-reveal-stagger>
+        {websiteStyles.map((style) => (
+          <li><WebsiteCard style={style} /></li>
+        ))}
+        <li class="other">
+          <p class="label">Something else</p>
+          <h2>Have a different idea?</h2>
+          <p>
+            A mix of two styles, a landing page for your app, or something none of these cover.
+            Tell me what you have in mind and I&rsquo;ll tell you honestly what it takes.
+          </p>
+          <a class="btn" href={BOOKING_URL}>Book a call</a>
+        </li>
+      </ul>
+
+      <p class="note">
+        Timelines are typical ranges for a first version and depend on content and how many pages you need.
+        Every site is fast, works on phones, and comes with a plain fallback where the 3D or motion needs one.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .page { padding-block: clamp(3rem, 8vw, 5rem) var(--section-gap); }
+
+  h1 {
+    margin-block: 0.75rem 1.25rem;
+    font-size: var(--step-4);
+    max-width: 22ch;
+  }
+  .lede { max-width: 56ch; font-size: var(--step-2); }
+
+  .grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .grid > li { display: grid; }
+
+  .other {
+    align-content: center;
+    gap: 0.9rem;
+    padding: 2rem 1.75rem;
+    background: var(--action);
+    color: var(--on-action);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+  .other .label { color: var(--accent-wash); }
+  .other h2 { font-size: var(--step-3); color: var(--on-action); }
+  .other p { color: color-mix(in srgb, var(--on-action) 72%, transparent); }
+  .other .btn {
+    justify-self: start;
+    background: var(--on-action);
+    color: var(--action);
+  }
+  .other .btn:hover { background: var(--accent-wash); color: var(--action); }
+
+  .note {
+    margin-top: 2.5rem;
+    max-width: 64ch;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+</style>

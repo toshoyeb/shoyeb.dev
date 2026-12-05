@@ -6,7 +6,8 @@ The site is written for founders: what I fix and build, apps I've shipped, plain
 
 ## What is here
 
-- Hero, work, services, features, about and contact sections on one page
+- Hero, work, services, websites teaser, features, about and contact sections on one page
+- A `/websites` catalogue of ten website styles clients can pick from, with animated CSS/SVG previews and a homepage teaser
 - Case studies for RangeNow, Kuttl and Smriti, powered by Astro content collections
 - Public App Store, Google Play and product links
 - A booking link (`src/site.ts`) that every "Book a call" button reads
@@ -25,8 +26,9 @@ The site is written for founders: what I fix and build, apps I've shipped, plain
 public/                  Static images, icons and crawler files
 src/components/          Homepage sections and shared UI
 src/content/posts/       Project case studies
+src/data/websites.ts     Website styles shown on /websites (previews in WebsitePreview.astro)
 src/layouts/             Shared document layout and metadata
-src/pages/               Homepage and case-study routes
+src/pages/               Homepage, websites catalogue and case-study routes
 src/styles/              Design tokens and motion styles
 src/site.ts              Booking link and contact email
 ```

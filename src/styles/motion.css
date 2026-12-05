@@ -45,6 +45,11 @@
 .js-reveal [data-reveal-stagger].is-revealed > *:nth-child(4) { transition-delay: 180ms; }
 .js-reveal [data-reveal-stagger].is-revealed > *:nth-child(5) { transition-delay: 240ms; }
 .js-reveal [data-reveal-stagger].is-revealed > *:nth-child(6) { transition-delay: 300ms; }
+.js-reveal [data-reveal-stagger].is-revealed > *:nth-child(7) { transition-delay: 360ms; }
+.js-reveal [data-reveal-stagger].is-revealed > *:nth-child(8) { transition-delay: 420ms; }
+.js-reveal [data-reveal-stagger].is-revealed > *:nth-child(9) { transition-delay: 480ms; }
+.js-reveal [data-reveal-stagger].is-revealed > *:nth-child(10) { transition-delay: 540ms; }
+.js-reveal [data-reveal-stagger].is-revealed > *:nth-child(n + 11) { transition-delay: 600ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal],

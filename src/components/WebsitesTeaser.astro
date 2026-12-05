@@ -1,0 +1,54 @@
+---
+import WebsiteCard from "./WebsiteCard.astro";
+import { websiteStyles } from "../data/websites";
+
+/* Three of the playful styles, as a doorway to the full catalogue on /websites. */
+const picks = ["world", "toy", "retro"]
+  .map((id) => websiteStyles.find((s) => s.id === id))
+  .filter((s) => s !== undefined);
+---
+
+<section id="websites" class="teaser">
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="label">Websites too</p>
+        <h2>Need a website, <span class="accent-word">not an app?</span></h2>
+      </div>
+      <a class="all" href="/websites">See all {websiteStyles.length} styles <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <ul data-reveal-stagger>
+      {picks.map((style) => (
+        <li><WebsiteCard style={style} /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Services above and Features below already carry the section gap */
+  .teaser { padding-block: 0; }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  h2 { margin-top: 0.75rem; }
+
+  .all {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .all:hover { color: var(--accent); }
+
+  ul { display: grid; gap: 1.25rem; }
+  li { display: grid; }
+  @media (min-width: 40rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

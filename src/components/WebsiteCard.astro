@@ -1,0 +1,86 @@
+---
+import WebsitePreview from "./WebsitePreview.astro";
+import { BOOKING_URL } from "../site";
+import type { WebsiteStyle } from "../data/websites";
+
+interface Props {
+  style: WebsiteStyle;
+}
+const { style } = Astro.props;
+
+/* Cal.com prefills the booking's notes field from ?notes=, so the call starts
+   with the style the visitor picked. */
+const bookHref = `${BOOKING_URL}?notes=${encodeURIComponent(`Website style: ${style.title}`)}`;
+---
+
+<article class="card">
+  <WebsitePreview id={style.id} title={style.title} />
+  <div class="body">
+    <p class="meta">
+      <span class:list={["chip", { bold: style.effort === "Bold" }]}>{style.effort}</span>
+      <span>{style.timeline}</span>
+    </p>
+    <h3>{style.title}</h3>
+    <p class="pitch">{style.pitch}</p>
+    <p class="for"><span>Good for</span> {style.goodFor}</p>
+    <a class="book" href={bookHref}>Book a call about this <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1rem;
+    padding: 0.85rem;
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 200ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 200ms ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+
+  .body {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 0.55rem;
+    padding: 0.2rem 0.6rem 0.6rem;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .chip {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--sunk);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .chip.bold { background: var(--accent-wash); color: var(--accent-hover); }
+
+  h3 { font-size: var(--step-2); }
+  .pitch { color: var(--muted); font-size: var(--step-0); }
+  .for { font-size: var(--step--1); color: var(--ink); }
+  .for span {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-right: 0.35rem;
+  }
+
+  .book {
+    margin-top: 0.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .book:hover { color: var(--accent); }
+  .book span { display: inline-block; transition: transform 160ms ease; }
+  .book:hover span { transform: translateX(3px); }
+</style>
