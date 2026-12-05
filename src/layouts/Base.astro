@@ -21,7 +21,7 @@ const ogImage = new URL("/og.png", origin).href;
 
 /* Person schema on the home page only — one entity, not one per page. The job
    this does is connecting the site to the name a prospect will search for, and
-   to the GitHub and LinkedIn profiles they will find alongside it. */
+   to the GitHub profile they will find alongside it. */
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -37,7 +37,7 @@ const person = {
     addressCountry: "IN",
   },
   email: "mailto:hello@shoyeb.dev",
-  sameAs: ["https://github.com/toshoyeb", "https://www.linkedin.com/in/shoyeb-akhtar/"],
+  sameAs: ["https://github.com/toshoyeb"],
   knowsAbout: [
     "React Native",
     "Expo",
