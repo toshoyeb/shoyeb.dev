@@ -30,10 +30,7 @@ const { style } = Astro.props;
     </h3>
     <p class="pitch">{style.pitch}</p>
     <p class="for"><span>Good for</span> {style.goodFor}</p>
-    <p class="example" aria-hidden="true">
-      <span>See a live example <span>&nearr;</span></span>
-      <small>{style.example.by}&rsquo;s site, not mine. Opens in a new tab.</small>
-    </p>
+    <p class="credit">Live example: {style.example.by}&rsquo;s site</p>
   </div>
 </article>
 
@@ -86,20 +83,13 @@ const { style } = Astro.props;
     margin-right: 0.35rem;
   }
 
-  .example {
-    display: grid;
-    gap: 0.1rem;
-    margin-top: 0.35rem;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    transition: border-color 160ms ease, background-color 160ms ease;
+  /* credit, so nobody reads the example as Shoyeb's own work */
+  .credit {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--step--1);
+    color: var(--muted);
   }
-  .card:hover .example { border-color: var(--accent); background: color-mix(in srgb, var(--accent-wash) 40%, transparent); }
-  .example small { font-weight: 400; font-size: var(--step--1); color: var(--muted); }
 
   /* the title link stretches over the whole card, so a click anywhere opens the example */
   .pick { color: inherit; text-decoration: none; }
