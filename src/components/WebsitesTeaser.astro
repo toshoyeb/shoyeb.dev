@@ -2,8 +2,8 @@
 import WebsiteCard from "./WebsiteCard.astro";
 import { websiteStyles } from "../data/websites";
 
-/* Three of the playful styles, as a doorway to the full catalogue on /websites. */
-const picks = ["world", "toy", "retro"]
+/* The first three styles on /websites, as a doorway to the full catalogue. */
+const picks = ["shop", "cv", "explainer"]
   .map((id) => websiteStyles.find((s) => s.id === id))
   .filter((s) => s !== undefined);
 ---
