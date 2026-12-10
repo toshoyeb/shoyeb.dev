@@ -27,8 +27,9 @@ const picks = ["world", "toy", "retro"]
 </section>
 
 <style>
-  /* Services above and Features below already carry the section gap */
-  .teaser { padding-block: 0; }
+  /* Sits after Features (which has its own band) and before About, which carries
+     the gap below, so only the top needs one. */
+  .teaser { padding-block: var(--section-gap) 0; }
 
   .head {
     display: flex;

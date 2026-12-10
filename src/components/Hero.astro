@@ -9,12 +9,12 @@ import { BOOKING_URL, EMAIL } from "../site";
     <div class="copy">
       <a class="kicker" href="#shipped">See my work below &rarr;</a>
 
-      <h1>App crashing, slow, or stuck in review? <span class="accent-word">I fix that.</span></h1>
+      <h1>React Native help, <span class="accent-word">when you need it.</span></h1>
 
       <p class="lede">
-        I&rsquo;m Shoyeb, a <span class="mark">React Native developer</span>. I find what&rsquo;s
-        breaking on your users&rsquo; phones, fix it, and get your release through App Store and
-        Play review.
+        I&rsquo;m Shoyeb, a <span class="mark">React Native developer</span>. I work with teams and
+        founders to ship new features, fix crashes and slow screens, and get releases through App
+        Store and Play review.
       </p>
 
       <div class="actions">
@@ -28,7 +28,7 @@ import { BOOKING_URL, EMAIL } from "../site";
     <aside class="card" aria-label="Profile">
       <div class="card-top">
         <span class="card-name">Shoyeb Akhtar</span>
-        <span class="status"><span class="live-dot" aria-hidden="true"></span> Open to projects</span>
+        <span class="status"><span class="live-dot" aria-hidden="true"></span> Open to freelance &amp; contract work</span>
       </div>
 
       <picture>
@@ -120,11 +120,14 @@ import { BOOKING_URL, EMAIL } from "../site";
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
     font-size: var(--step--1);
   }
-  .card-name { font-weight: 700; }
+  /* the status line is long, so it drops under the name rather than squeezing it */
+  .card-name { font-weight: 700; white-space: nowrap; }
   .status {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;

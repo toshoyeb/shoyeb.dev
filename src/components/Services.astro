@@ -1,7 +1,8 @@
 ---
-/* Written as problems the buyer recognises, not as framework names. Three, not
-   six: each maps to a complaint that keeps showing up in struggling apps' reviews,
-   and the monthly plan is an offer of its own rather than a line in a list. */
+/* Written as problems the buyer recognises, not as framework names. Four, not
+   six: two map to complaints that keep showing up in struggling apps' reviews, one
+   is for teams that need another pair of hands (what the outreach email offers),
+   and the monthly plan is an offer of its own, so it stays last. */
 const services = [
   {
     title: "Fix crashes and slow screens",
@@ -14,6 +15,11 @@ const services = [
       "Signing, builds, TestFlight, Play Console, review rejections, and separate test and live builds so nothing untested reaches a real user.",
   },
   {
+    title: "Extra hands for your team",
+    body:
+      "I join your repo and workflow, pick up features and bugs from your backlog, and ship through your own code review. For as long as you need the capacity.",
+  },
+  {
     title: "Keep it running, monthly",
     body:
       "One monthly fee: releases, React Native and OS upgrades, store policy changes, new crashes caught before users notice, and small features along the way.",
@@ -24,7 +30,7 @@ const services = [
 <section id="services" class="services">
   <div class="container">
     <p class="label">How I can help</p>
-    <h2>Three ways I can <span class="accent-word">help.</span></h2>
+    <h2>Four ways I can <span class="accent-word">help.</span></h2>
 
     <ul data-reveal-stagger>
       {services.map((s, i) => (
@@ -35,6 +41,8 @@ const services = [
         </li>
       ))}
     </ul>
+
+    <p class="terms">Hourly, fixed-scope or monthly: whichever fits the work.</p>
   </div>
 </section>
 
@@ -43,13 +51,22 @@ const services = [
 
   h2 { margin-block: 0.75rem 3rem; }
 
+  .terms {
+    margin-top: 1.75rem;
+    color: var(--muted);
+    font-size: var(--step-0);
+  }
+
   ul {
     display: grid;
     gap: 1.25rem;
   }
 
-  @media (min-width: 56rem) {
-    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 40rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 72rem) {
+    ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   li {
