@@ -20,6 +20,36 @@ export interface WebsiteStyle {
 
 export const websiteStyles: WebsiteStyle[] = [
   {
+    id: "shop",
+    title: "Shop for makers",
+    pitch:
+      "A small storefront that feels like your work, not a template: prints, products and checkout in one place.",
+    goodFor: "Artists, small D2C brands",
+    effort: "Standard",
+    timeline: "2–3 weeks",
+    example: { url: "https://shutabug.com/", by: "Shutabug" },
+  },
+  {
+    id: "cv",
+    title: "3D CV",
+    pitch:
+      "A résumé that turns in space as you scroll: experience, skills and links on one object people remember.",
+    goodFor: "Job seekers, consultants",
+    effort: "Standard",
+    timeline: "1–2 weeks",
+    example: { url: "https://about.senbuzy.com/", by: "Sen Zheng" },
+  },
+  {
+    id: "explainer",
+    title: "Interactive explainer",
+    pitch:
+      "A long read where the diagrams draw themselves as you scroll, so a hard idea lands in one sitting.",
+    goodFor: "SaaS, docs, thought leadership",
+    effort: "Standard",
+    timeline: "2–4 weeks",
+    example: { url: "https://www.makingsoftware.com/", by: "Making Software" },
+  },
+  {
     id: "world",
     title: "Illustrated world",
     pitch:
@@ -60,16 +90,6 @@ export const websiteStyles: WebsiteStyle[] = [
     example: { url: "https://www.janustiu.com/", by: "Janus Tiu" },
   },
   {
-    id: "cv",
-    title: "3D CV",
-    pitch:
-      "A résumé that turns in space as you scroll: experience, skills and links on one object people remember.",
-    goodFor: "Job seekers, consultants",
-    effort: "Standard",
-    timeline: "1–2 weeks",
-    example: { url: "https://about.senbuzy.com/", by: "Sen Zheng" },
-  },
-  {
     id: "explorer",
     title: "Product or property explorer",
     pitch:
@@ -98,25 +118,5 @@ export const websiteStyles: WebsiteStyle[] = [
     effort: "Standard",
     timeline: "1–2 weeks",
     example: { url: "https://www.quangdinh.im/", by: "Quang Dinh" },
-  },
-  {
-    id: "explainer",
-    title: "Interactive explainer",
-    pitch:
-      "A long read where the diagrams draw themselves as you scroll, so a hard idea lands in one sitting.",
-    goodFor: "SaaS, docs, thought leadership",
-    effort: "Standard",
-    timeline: "2–4 weeks",
-    example: { url: "https://www.makingsoftware.com/", by: "Making Software" },
-  },
-  {
-    id: "shop",
-    title: "Shop for makers",
-    pitch:
-      "A small storefront that feels like your work, not a template: prints, products and checkout in one place.",
-    goodFor: "Artists, small D2C brands",
-    effort: "Standard",
-    timeline: "2–3 weeks",
-    example: { url: "https://shutabug.com/", by: "Shutabug" },
   },
 ];
