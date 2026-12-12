@@ -11,5 +11,10 @@ export default defineConfig({
     inlineStylesheets: "auto",
   },
 
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // marked noindex in its frontmatter, so it shouldn't be listed here either
+      filter: (page) => page !== "https://shoyeb.dev/writing/rangenow/",
+    }),
+  ],
 });

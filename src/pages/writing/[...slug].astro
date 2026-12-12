@@ -22,6 +22,7 @@ const { Content } = await render(post);
   description={post.data.description}
   path={`/writing/${post.id}`}
   type="article"
+  noindex={post.data.noindex}
 >
   <Nav />
 

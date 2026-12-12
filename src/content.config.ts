@@ -10,6 +10,8 @@ const posts = defineCollection({
     description: z.string(),
     /** Position in the list, lowest first. */
     order: z.number(),
+    /** Keep the page out of search results. Also exclude it from the sitemap in astro.config.mjs. */
+    noindex: z.boolean().default(false),
   }),
 });
 

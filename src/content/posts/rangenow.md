@@ -3,6 +3,7 @@ project: "RangeNow"
 title: "An EV charging app, from an empty repo to both app stores"
 description: "Find a charger, plan a trip, book and pay. What went into it, in plain words."
 order: 1
+noindex: true
 ---
 
 [RangeNow](https://play.google.com/store/apps/details?id=now.range.app) helps electric car drivers in India find a charger, plan a trip around the chargers on their route, and then book and pay for a charging session. It's live on the [App Store](https://apps.apple.com/in/app/rangenow-ev-charging/id6759698887) and Google Play, built as one app for both iPhone and Android.

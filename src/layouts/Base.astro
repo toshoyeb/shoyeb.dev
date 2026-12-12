@@ -12,9 +12,11 @@ interface Props {
   path?: string;
   /** "article" for posts, so shares render as writing rather than a home page. */
   type?: "website" | "article";
+  /** Ask search engines to leave this page out of results. */
+  noindex?: boolean;
 }
 
-const { title, description, path = "/", type = "website" } = Astro.props;
+const { title, description, path = "/", type = "website", noindex = false } = Astro.props;
 const origin = Astro.site ?? new URL("https://shoyeb.dev");
 const canonical = new URL(path, origin).href;
 const ogImage = new URL("/og.png", origin).href;
@@ -60,6 +62,7 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
